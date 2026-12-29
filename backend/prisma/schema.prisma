@@ -1,0 +1,211 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id         String    @id @default(cuid())
+  email      String    @unique
+  password   String?   // nullable for OAuth users
+  googleId   String?   @unique
+  username    String?   @unique  // optional username, unique if provided, needs to be checked for availability
+  name        String?   // real name
+  role        String    @default("USER") // USER | ADMIN
+  preferences Json?     // User preferences (theme, notifications, display)
+  createdAt   DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  
+  // Relations
+  products      Product[]
+  alerts        Alert[]
+  notifications Notification[]
+  auditLogs     AdminAuditLog[]
+}
+
+model Product {
+  id           String         @id @default(cuid())
+  url          String         // Original product URL
+  title        String
+  platform     String         // Platform name (Amazon, eBay, Flipkart, etc.)
+  imageUrl     String?        // Product image
+  imageHash    String?        // Perceptual hash of product image for fast matching
+  currentPrice Float?         // Latest known price
+  currency     String         @default("INR")
+  inStock      Boolean        @default(true)
+  productId    String?        // Platform-specific product ID (ASIN, etc.)
+  metadata     Json?          // Additional flexible data (brand, specs, rating, modelNumber, etc.)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  lastChecked  DateTime       @default(now())
+  
+  // Foreign Keys
+  userId       String
+  
+  // Relations
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  priceHistory  PriceHistory[]
+  alerts        Alert[]
+  notifications Notification[]
+  forecasts     PriceForecast[]
+  lowEvents     PriceLowEvent[]
+  aiAnalyses    AIAnalysisCache[]
+  
+  @@unique([url, userId]) // Prevent duplicate URL tracking per user
+  @@index([userId])
+  @@index([platform])
+  @@index([lastChecked])
+}
+
+model PriceHistory {
+  id                 String   @id @default(cuid())
+  price              Float
+  currency           String   @default("INR")
+  platform           String?
+  availabilityStatus String?
+  source             String   @default("SCRAPER")
+  observationKey     String?  @unique
+  inStock            Boolean  @default(true)
+  scrapedAt          DateTime @default(now())
+  
+  // Foreign Keys
+  productId          String
+  
+  // Relations
+  product            Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  
+  @@index([productId])
+  @@index([scrapedAt])
+  @@index([productId, scrapedAt])
+}
+
+model Alert {
+  id           String    @id @default(cuid())
+  targetPrice  Float     // Price threshold to trigger alert
+  active       Boolean   @default(true)
+  notified     Boolean   @default(false)
+  notifiedAt   DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  
+  // Foreign Keys
+  userId       String
+  productId    String
+  
+  // Relations
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product       Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  notifications Notification[]
+  
+  @@index([userId])
+  @@index([productId])
+  @@index([active, notified]) // Compound index for alert processing
+}
+
+model Notification {
+  id            String    @id @default(cuid())
+  userId        String
+  productId     String?
+  alertId       String?
+  type          String    // PRICE_DROP | TARGET_PRICE_REACHED | OUT_OF_STOCK | BACK_IN_STOCK | SCRAPING_FAILURE
+  title         String
+  message       String
+  previousPrice Float?
+  currentPrice  Float?
+  targetPrice   Float?
+  productUrl    String?
+  isRead        Boolean   @default(false)
+  readAt        DateTime?
+  inAppStatus   String    @default("SENT")    // PENDING | SENT | FAILED
+  emailStatus   String    @default("PENDING") // PENDING | SENT | FAILED | SKIPPED
+  emailError    String?
+  emailSentAt   DateTime?
+  dedupeKey     String?   @unique
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Relations
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product       Product?  @relation(fields: [productId], references: [id], onDelete: SetNull)
+  alert         Alert?    @relation(fields: [alertId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([userId, isRead])
+  @@index([productId])
+  @@index([alertId])
+}
+
+model PriceForecast {
+  id              String   @id @default(cuid())
+  productId       String
+  horizonDays     Int      // 7 | 14 | 30
+  predictedPrice  Float
+  lowerBound      Float
+  upperBound      Float
+  method          String   // moving_average | exponential_smoothing | linear_regression
+  dataPointsUsed  Int
+  confidenceLevel String   // LOW | MEDIUM | HIGH
+  mae             Float?
+  rmse            Float?
+  mape            Float?
+  generatedAt     DateTime @default(now())
+
+  product         Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId, horizonDays])
+  @@index([generatedAt])
+}
+
+model PriceLowEvent {
+  id            String   @id @default(cuid())
+  productId     String
+  previousLow   Float?
+  newLow        Float
+  currency      String   @default("INR")
+  dedupeKey     String   @unique
+  detectedAt    DateTime @default(now())
+
+  product       Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId, detectedAt])
+}
+
+model AIAnalysisCache {
+  id              String   @id @default(cuid())
+  productId       String
+  priceSnapshot   Float?
+  historyCount    Int      @default(0)
+  recommendation  String   // BUY_NOW | WAIT | PRICE_IS_REASONABLE | INSUFFICIENT_DATA
+  confidence      String   // LOW | MEDIUM | HIGH
+  source          String   // gemini | statistical
+  payload         Json
+  createdAt       DateTime @default(now())
+  expiresAt       DateTime
+
+  product         Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId, expiresAt])
+}
+
+model AdminAuditLog {
+  id          String   @id @default(cuid())
+  adminUserId String
+  action      String
+  targetType  String?
+  targetId    String?
+  details     Json?
+  createdAt   DateTime @default(now())
+
+  adminUser   User     @relation(fields: [adminUserId], references: [id], onDelete: Cascade)
+
+  @@index([adminUserId, createdAt])
+  @@index([action])
+}

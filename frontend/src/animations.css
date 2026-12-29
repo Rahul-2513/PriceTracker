@@ -1,0 +1,19 @@
+/* Scroll reveal transition */
+.fade-in-section {
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-in-section.animate-in {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+.bg-clip-text {
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.parallax {
+  will-change: transform;
+  transition: transform 0.1s ease-out;
+}

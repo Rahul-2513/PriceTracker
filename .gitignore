@@ -1,0 +1,41 @@
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env
+worker/.env
+
+# Dependencies
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+worker/node_modules/
+
+# Build outputs
+dist/
+build/
+frontend/dist/
+
+# Logs & temporary files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.tmp
+*.bak
+
+# Prisma / local artifacts
+*.sqlite
+*.db
+
+# Playwright / browser artifacts
+playwright-report/
+test-results/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
