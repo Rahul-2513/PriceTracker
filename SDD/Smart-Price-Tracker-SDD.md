@@ -448,10 +448,10 @@ POST /api/v1/auth/signup
 ```json
 {
   "email": "user@example.com",
-  "username": "johndoe",
+  "username": "demouser",
   "password": "SecurePass123",
   "confirmPassword": "SecurePass123",
-  "name": "John Doe" // optional
+  "name": "Demo User" // optional
 }
 ```
 
@@ -465,8 +465,8 @@ POST /api/v1/auth/signup
     "user": {
       "id": "clxy123...",
       "email": "user@example.com",
-      "username": "johndoe",
-      "name": "John Doe",
+      "username": "demouser",
+      "name": "Demo User",
       "createdAt": "2026-02-21T10:00:00Z"
     },
     "accessToken": "eyJhbGciOiJIUzI1NiIs..."
@@ -507,8 +507,8 @@ POST /api/v1/auth/login
     "user": {
       "id": "clxy123...",
       "email": "user@example.com",
-      "username": "johndoe",
-      "name": "John Doe"
+      "username": "demouser",
+      "name": "Demo User"
     },
     "accessToken": "eyJhbGciOiJIUzI1NiIs..."
   }
@@ -556,8 +556,8 @@ Authorization: Bearer <accessToken>
     "user": {
       "id": "clxy123...",
       "email": "user@example.com",
-      "username": "johndoe",
-      "name": "John Doe"
+      "username": "demouser",
+      "name": "Demo User"
     }
   }
 }
@@ -619,7 +619,7 @@ POST /api/v1/auth/google/token
     "user": {
       "id": "clxy123...",
       "email": "user@example.com",
-      "name": "John Doe"
+      "name": "Demo User"
     },
     "accessToken": "eyJhbGciOiJIUzI1NiIs..."
   }
@@ -1241,7 +1241,7 @@ jobs:
    - Organize products into collections
    - Share wishlists with friends
    - Collaborative wishlists
-3. **Browser Extension**
+3. **Public API & Integrations**
 
    - One-click product tracking
    - Price overlay on shopping sites
@@ -1366,7 +1366,7 @@ See `package.json` files in `/backend` and `/frontend` directories.
 
 | Version | Date         | Author           | Description                                                                 |
 | ------- | ------------ | ---------------- | --------------------------------------------------------------------------- |
-| 1.1     | Feb 24, 2026 | Varun Singh      | Documentation improvements and diagram updates                              |
+| 1.1     | Feb 24, 2026 | Development Team | Documentation improvements and diagram updates                              |
 | 1.0     | Feb 21, 2026 | Development Team | Initial SDD creation                                                        |
 
 ---

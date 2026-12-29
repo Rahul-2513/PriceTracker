@@ -194,7 +194,7 @@ git push origin feature/your-feature-name
 
 ```javascript
 // Variables & Functions: camelCase
-const userName = "John";
+const userName = "Demo User";
 const fetchUserData = () => {};
 
 // Components: PascalCase

@@ -57,10 +57,10 @@ POST /api/v1/auth/signup
 ```json
 {
   "email": "user@example.com",
-  "username": "johndoe",
+  "username": "demouser",
   "password": "SecurePass123",
   "confirmPassword": "SecurePass123",
-  "name": "John Doe"  // Optional
+  "name": "Demo User"  // Optional
 }
 ```
 
@@ -80,8 +80,8 @@ POST /api/v1/auth/signup
     "user": {
       "id": "clxy123abc...",
       "email": "user@example.com",
-      "username": "johndoe",
-      "name": "John Doe",
+      "username": "demouser",
+      "name": "Demo User",
       "createdAt": "2026-02-21T10:00:00.000Z"
     },
     "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
@@ -114,7 +114,7 @@ POST /api/v1/auth/login
 **Request Body:**
 ```json
 {
-  "emailOrUsername": "user@example.com",  // or "johndoe"
+  "emailOrUsername": "user@example.com",  // or "demouser"
   "password": "SecurePass123",
   "rememberMe": false  // Optional, default: false
 }
@@ -129,8 +129,8 @@ POST /api/v1/auth/login
     "user": {
       "id": "clxy123abc...",
       "email": "user@example.com",
-      "username": "johndoe",
-      "name": "John Doe"
+      "username": "demouser",
+      "name": "Demo User"
     },
     "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
   }
@@ -198,8 +198,8 @@ Authorization: Bearer <access_token>
     "user": {
       "id": "clxy123abc...",
       "email": "user@example.com",
-      "username": "johndoe",
-      "name": "John Doe",
+      "username": "demouser",
+      "name": "Demo User",
       "createdAt": "2026-02-21T10:00:00.000Z"
     }
   }
@@ -299,8 +299,8 @@ POST /api/v1/auth/google/token
   "data": {
     "user": {
       "id": "clxy123abc...",
-      "email": "user@gmail.com",
-      "name": "John Doe",
+      "email": "user@example.com",
+      "name": "Demo User",
       "googleId": "1234567890"
     },
     "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."

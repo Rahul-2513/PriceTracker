@@ -260,9 +260,3 @@ Request validation uses Zod schemas. Invalid requests return:
 ## License
 
 ISC
-
-## Authors
-
-- Varun Singh (2547254)
-- Ananya M (2547259)
-- Prajwal KT (2547239)

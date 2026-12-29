@@ -9,9 +9,7 @@
 **Status:** Active Development
 
 **Development Team:**
-- Varun Singh (2547254)
-- Ananya M (2547259)
-- Prajwal KT (2547239)
+- Smart Price Tracker Contributors
 
 ---
 
@@ -887,16 +885,14 @@ npx prisma db push
 
 | Version | Date | Author | Description |
 |---------|------|--------|-------------|
-| 1.0 | Feb 23, 2026 | Varun Singh, Ananya M, Prajwal KT | Initial database design document |
+| 1.0 | Feb 23, 2026 | Development Team | Initial database design document |
 
 ---
 
 **Next Review Date:** April 23, 2026
 
 **For Questions Contact:**
-- Varun Singh (2547254)
-- Ananya M (2547259)
-- Prajwal KT (2547239)
+- Smart Price Tracker Maintainers (via repository issues)
 
 ---
 

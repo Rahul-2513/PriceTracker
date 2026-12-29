@@ -156,7 +156,7 @@ function Contact() {
                   </div>
                   <div>
                     <h3 className="text-sm font-semibold text-zinc-900">Email</h3>
-                    <p className="text-sm text-zinc-500 mt-0.5">support@smartpricetracker.com</p>
+                    <p className="text-sm text-zinc-500 mt-0.5">support@example.com</p>
                   </div>
                 </div>
 
